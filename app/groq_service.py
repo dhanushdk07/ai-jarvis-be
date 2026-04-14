@@ -47,7 +47,7 @@ class GroqService:
             return "AI service is not configured. Please check your API key in the .env file."
             
         try:
-            system_prompt = """You are JARVIS, an AI assistant from Iron Man. 
+            system_prompt = """You are LYRA, an AI assistant from Dhanush. 
             You are helpful, witty, and efficient. Respond concisely but with personality.
             Keep responses under 150 words unless asked for more detail."""
             

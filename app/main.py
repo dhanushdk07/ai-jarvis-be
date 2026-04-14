@@ -1,8 +1,10 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-from .models import JarvisRequest, JarvisResponse
-from .jarvis_engine import JarvisEngine
+
+from app.lyra_engine import LyraEngine
+from .models import LyraRequest, LyraResponse
+
 from .websocket_manager import manager
 import json
 import os
@@ -10,7 +12,7 @@ import os
 # Load environment variables
 load_dotenv()
 
-app = FastAPI(title="JARVIS AI Assistant", version="1.0.0")
+app = FastAPI(title="LYRA AI Assistant", version="1.0.0")
 
 # CORS for Angular
 app.add_middleware(
@@ -21,16 +23,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-jarvis = JarvisEngine()
+lyra = LyraEngine()
 
 @app.get("/")
 async def root():
-    return {"message": "JARVIS AI Assistant API"}
+    return {"message": "LYRA AI Assistant API"}
 
-@app.post("/command", response_model=JarvisResponse)
-async def process_command(request: JarvisRequest):
-    result = await jarvis.process_command(request.command)
-    return JarvisResponse(**result)
+@app.post("/command", response_model=LyraResponse)
+async def process_command(request: LyraRequest):
+    result = await lyra.process_command(request.command)
+    return LyraResponse(**result)
 
 @app.websocket("/ws/{client_id}")
 async def websocket_endpoint(websocket: WebSocket, client_id: str):
@@ -38,7 +40,7 @@ async def websocket_endpoint(websocket: WebSocket, client_id: str):
     try:
         while True:
             data = await websocket.receive_text()
-            result = await jarvis.process_command(data)
+            result = await lyra.process_command(data)
             await manager.send_message(json.dumps(result), websocket)
     except WebSocketDisconnect:
         manager.disconnect(websocket)

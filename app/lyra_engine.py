@@ -7,7 +7,7 @@ from typing import Dict, Any
 from loguru import logger
 
 
-class JarvisEngine:
+class LyraEngine:
     def __init__(self):
         self.context = {}
         self.user_name = "User"
@@ -22,11 +22,11 @@ class JarvisEngine:
 
             # Check if client initialized successfully
             if self.groq and self.groq.client:
-                print("✅ JARVIS AI mode enabled with Groq")
+                print("✅ LYRA AI mode enabled with Groq")
                 self.use_ai = True
             else:
                 self.use_ai = False
-                print("⚠️ JARVIS running in basic mode (no AI)")
+                print("⚠️ LYRA running in basic mode (no AI)")
         except Exception as e:
             self.use_ai = False
             print(f"⚠️ AI initialization failed: {e}")
@@ -256,7 +256,7 @@ class JarvisEngine:
             else ""
         )
         return {
-            "reply": f"I'm jarvis!{ai_hint}",
+            "reply": f"I'm lyra!{ai_hint}",
             "action_taken": "unknown",
             "confidence": 0.2,
             "is_success": True,

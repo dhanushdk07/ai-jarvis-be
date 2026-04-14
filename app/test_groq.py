@@ -18,7 +18,7 @@ def test_groq():
         completion = client.chat.completions.create(
             model="mixtral-8x7b-32768",
             messages=[
-                {"role": "user", "content": "Say 'JARVIS is online and ready!'"}
+                {"role": "user", "content": "Say 'LYRA is online and ready!'"}
             ],
             temperature=0.7,
             max_tokens=50
