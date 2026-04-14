@@ -7,12 +7,12 @@ class CommandType(str, Enum):
     VOICE = "voice"
     SYSTEM = "system"
 
-class JarvisRequest(BaseModel):
+class LyraRequest(BaseModel):
     command: str
     command_type: CommandType = CommandType.TEXT
     user_id: str = "default_user"
 
-class JarvisResponse(BaseModel):
+class LyraResponse(BaseModel):
     reply: str
     action_taken: Optional[str] = None
     confidence: float = 0.0
